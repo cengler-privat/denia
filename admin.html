@@ -1695,10 +1695,10 @@
                 flightBtn.href = `anreise.html?out=${encodeURIComponent(selStart)}&ret=${encodeURIComponent(selEnd)}`;
                 flightBtn.style.display = 'inline-flex';
 
-                // Admin-Shortcut: Vorausgefüllten Ganztagestermin in Google Kalender öffnen
+                // Admin-Shortcut: Vorausgefüllten Ganztagestermin in Google Kalender öffnen (trp=true = Beschäftigt)
                 if (isAdminActive) {
                     const gcalEndExcl = addDaysIso(selEnd, 1);
-                    const gcalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&dates=${toGcalDate(selStart)}/${toGcalDate(gcalEndExcl)}&text=${encodeURIComponent('Casa Dénia – ')}&details=${encodeURIComponent('Anreise ab 15:00 Uhr, Abreise bis 11:00 Uhr')}`;
+                    const gcalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&dates=${toGcalDate(selStart)}/${toGcalDate(gcalEndExcl)}&text=${encodeURIComponent('Casa Dénia – ')}&details=${encodeURIComponent('Anreise ab 15:00 Uhr, Abreise bis 11:00 Uhr')}&trp=true`;
                     gcalBtn.href = gcalUrl;
                     gcalBtn.style.display = 'inline-flex';
                 } else {
